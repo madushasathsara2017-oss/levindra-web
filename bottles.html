@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bottles Collection | Levindra</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    
+
+    <header class="main-header">
+        <nav class="navbar">
+    <div class="logo-container">
+        <div class="logo-icon">L</div>
+        <span class="logo-text">LEVINDRA</span>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="books.html">Books</a></li>
+        <li><a href="bottles.html">Bottles</a></li>
+        <li><a href="bags.html">Bags</a></li>
+        <li><a href="shoes.html">Shoes</a></li>
+    </ul>
+
+    <div class="nav-actions">
+        <a href="#" class="nav-icon"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+        <a href="profile.html" class="nav-icon"><i class="fas fa-user-circle"></i></a>
+        <button class="buy-now-btn" onclick="location.href='checkout.html'">Buy Now</button>
+    </div>
+</nav>
+        
+        <div class="hero-container">
+
+            
+
+    <div class="hero-text">
+        <span class="badge">HEALTHY KIDS</span>
+        <h1>BPA Free Water Bottles</h1>
+        <p>දරුවන්ගේ සෞඛ්‍යයට හිතකර, කල්පවතින වතුර බෝතල් රැසක්.</p>
+        <button class="btn-primary" style="margin-top: 40px;">Shop Now</button>
+    </div>
+    <div class="page-title-animation">
+        <span class="char" style="--i:1">B</span><span class="char" style="--i:2">O</span>
+        <span class="char" style="--i:3">T</span><span class="char" style="--i:4">T</span>
+        <span class="char" style="--i:5">L</span><span class="char" style="--i:6">E</span>
+    </div>
+</div>
+    </header>
+
+    <main class="content-section">
+        <div class="section-title-box">
+            <p>Product Grid</p>
+            <h2>All Bottles Collection</h2>
+            <div class="underline-short"></div>
+        </div>
+
+        <div class="search-wrapper">
+    <div class="search-bar-container">
+        <input type="text" id="searchInput" placeholder="Search for items..." onkeyup="filterProducts()">
+        <div class="search-icon-circle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white" viewBox="0 0 24 24">
+                <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            </svg>
+        </div>
+    </div>
+</div>
+
+        <div id="bottle-display" class="product-grid">
+            </div>
+    </main>
+
+    <footer class="footer-bottom">
+        <p><b>LEVINDRA</b> Copyright © 2026</p>
+    </footer>
+
+    <script src="products.js"></script>
+    <script>
+        window.onload = function() {
+            const bottleItems = products.filter(p => p.category === 'Bottles');
+            const displayContainer = document.getElementById('bottle-display');
+            
+            displayContainer.innerHTML = bottleItems.map(p => `
+                <div class="product-card">
+                    <div class="card-img-container">
+                        <img src="${p.image}" alt="${p.name}">
+                    </div>
+                    <div class="card-body">
+                        <h3>${p.name}</h3>
+                        <p class="brand-name">Brand: Levindra</p>
+                        <p class="card-price">Rs. ${p.price}</p>
+                        <button class="card-btn" onclick="window.location.href='product-details.html?id=${p.id}'">Buy Now</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+
+
+<script>
+        // මේ පිටුවට විතරක් අදාළ search logic එක
+       // Search function එක මෙතනට එකතු කරන්න
+function filterProducts() {
+    let input = document.getElementById('searchInput');
+    if (!input) return; // Search bar එක නැති පිටු වලදී error එකක් එන එක වළක්වයි
+
+    let filterValue = input.value.toLowerCase();
+    let productCards = document.getElementsByClassName('product-card');
+
+    for (let i = 0; i < productCards.length; i++) {
+        let title = productCards[i].getElementsByTagName('h3')[0].innerText.toLowerCase();
+        
+        if (title.includes(filterValue)) {
+            productCards[i].style.display = "block";
+        } else {
+            productCards[i].style.display = "none";
+        }
+    }
+}
+    </script>
+
+    <footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-box">
+            <h3>LEVINDRA</h3>
+            <p>ඔබේ සියලුම පාසල් උපකරණ සහ එදිනෙදා අවශ්‍යතා සඳහා විශ්වාසවන්තම තේරීම. ගුණාත්මක නිෂ්පාදන සාධාරණ මිලකට ලබා ගැනීමට අදම අප හා සම්බන්ධ වන්න.</p>
+            <div class="social-icons">
+                <a href="#"><img src="https://img.icons8.com/ios-filled/24/ffffff/facebook-new.png"/></a>
+                <a href="#"><img src="https://img.icons8.com/ios-filled/24/ffffff/instagram-new.png"/></a>
+                <a href="#"><img src="https://img.icons8.com/ios-filled/24/ffffff/whatsapp.png"/></a>
+            </div>
+        </div>
+
+        <div class="footer-box">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="books.html">Books Collection</a></li>
+                <li><a href="bags.html">Premium Bags</a></li>
+                <li><a href="checkout.html">Place an Order</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-box">
+            <h4>Contact Us</h4>
+            <p>📍 Thalawa, Sri Lanka</p>
+            <p>📞 +94 70 372 0132</p>
+            <p>✉️ info@levindra.com</p>
+        </div>
+    </div>
+    
+    <div class="footer-copyright">
+        <p>&copy; 2026 LEVINDRA. All Rights Reserved. | Designed by Sathsara</p>
+    </div>
+</footer>
+
+
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - LEVINDRA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">LEVINDRA</div>
+        
+        <ul id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html" class="active">Contact Us</a></li>
+            <li><a href="privacy.html" style="color: white; text-decoration: none;">Privacy Policy</a></li>
+        </ul>
+
+        <div class="nav-icons">
+            <i class="fas fa-shopping-cart" onclick="window.location.href='index.html#cart'" style="cursor: pointer; color: white;"></i>
+        </div>
+    </nav>
+
+    <div class="container" style="padding: 60px 10% 20px 10%; text-align: center;">
+        <h1 style="color: #5a2e66; font-size: 36px;">Contact Us</h1>
+        <div style="margin-top: 20px; display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+            <p><i class="fas fa-phone" style="color: #8e44ad;"></i> +94 70 372 0132</p>
+            <p><i class="fas fa-envelope" style="color: #8e44ad;"></i> info@levindra.lk</p>
+            <p><i class="fas fa-map-marker-alt" style="color: #8e44ad;"></i> No. 52, Thalawa, Anuradhapura</p>
+        </div>
+    </div>
+
+    <div class="contact-container" style="padding: 20px 10% 80px 10%;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+            
+            <div class="contact-form" style="background: #fdf7ff; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                <h3 style="margin-bottom: 20px; color: #5a2e66;">Send us a Message</h3>
+                <form id="contactForm">
+                    <input type="text" placeholder="ඔබේ නම" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; outline: none;">
+                    <input type="email" placeholder="Email ලිපිනය" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; outline: none;">
+                    <textarea placeholder="ඔබේ පණිවිඩය" style="width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; height: 120px; outline: none;"></textarea>
+                    <button type="submit" style="background: #5a2e66; color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; transition: 0.3s;">Send Message</button>
+                </form>
+            </div>
+
+            <div class="map-box" style="overflow: hidden; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d246.79134287848984!2d80.34987348064455!3d8.236753866566302!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zOMKwMTQnMTIuNCJOIDgwwrAyMCc1OS41IkU!5e0!3m2!1sen!2slk!4v1767967392810!5m2!1sen!2slk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>" 
+                </iframe>
+            </div>
+
+        </div>
+    </div>
+
+    <footer style="background: #2c1633; color: white; text-align: center; padding: 20px; margin-top: 20px;">
+        <p>&copy; 2026 LEVINDRA. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="auth-header">
+                <div class="logo-icon">L</div>
+                <h2>Welcome Back!</h2>
+                <p>ඔබේ ගිණුමට ඇතුළු වන්න</p>
+            </div>
+            <form id="loginForm">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="auth-btn">Login Now</button>
+            </form>
+            <p class="auth-footer">New to Levindra? <a href="register.html">Create Account</a></p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const email = this.querySelectorAll('input')[0].value;
+        const password = this.querySelectorAll('input')[1].value;
+
+        // කලින් Save කළ User තොරතුරු ලබා ගැනීම
+        const storedUser = JSON.parse(localStorage.getItem('levindra_user'));
+
+        if (storedUser && storedUser.email === email && storedUser.password === password) {
+            // Login සාර්ථකයි
+            Swal.fire({
+                title: 'Login Success!',
+                text: `නැවතත් සාදරයෙන් පිළිගනිමු, ${storedUser.name}!`,
+                icon: 'success',
+                timer: 2000,
+                showConfirmButton: false
+            }).then(() => {
+                window.location.href = 'index.html'; // Home page එකට යොමු කිරීම
+            });
+        } else {
+            // Login අසාර්ථකයි
+            Swal.fire({
+                title: 'Error!',
+                text: 'ඊමේල් ලිපිනය හෝ මුරපදය වැරදියි. නැවත උත්සාහ කරන්න.',
+                icon: 'error',
+                confirmButtonColor: '#3d1242'
+            });
+        }
+    });
+</script>
+
+</body>

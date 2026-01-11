@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - LEVINDRA</title>
+    <link rel="stylesheet" href="style.css"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+    <div class="live-pattern-bg">
+    <div class="pattern-overlay"></div>
+    <div class="moving-glow"></div>
+</div>
+  
+  <div class="live-background-container">
+    <div class="moving-gradient"></div>
+    <div class="magic-dust">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+</div>
+
+
+    <div class="profile-page-background">
+
+    <div class="back-navigation" data-aos="fade-right">
+    <a href="index.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+</div>
+
+        <div class="profile-card-container">
+            <div class="profile-header">
+                <div class="profile-avatar-wrapper">
+                    <img id="profile-display" src="https://via.placeholder.com/150" alt="Profile Picture">
+                    <label for="image-upload" class="avatar-upload-btn"><i class="fas fa-camera"></i></label>
+                    <input type="file" id="image-upload" accept="image/*" hidden>
+                </div>
+                <h2 id="user-display-name">Guest User</h2>
+                <p id="user-display-email" class="email-locked"><i class="fas fa-lock"></i> guest@example.com</p>
+            </div>
+
+            <div class="profile-section" data-aos="fade-up">
+                <h3><i class="fas fa-id-badge"></i> Personal Details</h3>
+                <div class="detail-row">
+                    <label>Full Name</label>
+                    <input type="text" id="full-name-input" value="Guest User">
+                </div>
+                <div class="detail-row">
+                    <label>Contact Number</label>
+                    <input type="tel" id="contact-number-input" value="+94XXXXXXXXX">
+                </div>
+                <div class="detail-row">
+                    <label>WhatsApp Number</label>
+                    <input type="tel" id="whatsapp-number-input" value="+94XXXXXXXXX">
+                </div>
+                <div class="detail-row">
+                    <label>Email Address</label>
+                    <input type="email" id="email-input" value="guest@example.com" readonly class="locked-input">
+                </div>
+                <button class="update-profile-btn" id="save-personal-details"><i class="fas fa-save"></i> Save Details</button>
+            </div>
+
+            <div class="profile-section" data-aos="fade-up" data-aos-delay="100">
+                <h3><i class="fas fa-map-marker-alt"></i> Shipping Address</h3>
+                <div class="detail-row">
+                    <label>Address Line 1</label>
+                    <input type="text" id="address1-input" value="123, Main Street">
+                </div>
+                <div class="detail-row">
+                    <label>Address Line 2</label>
+                    <input type="text" id="address2-input" value="Colombo 01">
+                </div>
+                <div class="detail-row">
+                    <label>City</label>
+                    <input type="text" id="city-input" value="Colombo">
+                </div>
+                <div class="detail-row">
+                    <label>Postal Code</label>
+                    <input type="text" id="postal-input" value="00100">
+                </div>
+                <button class="update-profile-btn" id="save-address-details"><i class="fas fa-save"></i> Save Address</button>
+            </div>
+
+            <div class="profile-section" data-aos="fade-up" data-aos-delay="200">
+                <h3><i class="fas fa-box-open"></i> Order History</h3>
+                <div id="order-history-list" class="order-list">
+                    <p class="no-orders-msg">No orders found yet.</p>
+                </div>
+            </div>
+
+            <div class="profile-section" data-aos="fade-up" data-aos-delay="300">
+                <h3><i class="fas fa-receipt"></i> Received Orders</h3>
+                <div id="received-orders-list" class="order-list">
+                    <p class="no-orders-msg">No received orders yet.</p>
+                </div>
+            </div>
+
+            <button class="logout-btn" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </div>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+
+    <script>
+    // Navbar එකේ Profile Update කරන්න කලින් හදපු function එක.
+    // මේක profile.html එකට ඕනේ නැහැ, Navbar එක තියෙන පිටුවලට විතරයි.
+    /*
+    function updateNavbarProfile() {
+        const storedUser = JSON.parse(localStorage.getItem('levindra_user'));
+        const profileIcon = document.getElementById('nav-profile-icon');
+        const profileLink = document.getElementById('user-profile-link');
+        const savedImage = localStorage.getItem('levindra_profile_pic');
+
+        if (savedImage && profileLink) {
+            profileLink.innerHTML = `<img src="${savedImage}" class="nav-profile-img" alt="Profile">`;
+        } else if (profileIcon) {
+            profileIcon.className = 'fas fa-user-circle'; // Default icon
+        }
+    }
+    */
+
+    // ----- Profile Page Specific Logic -----
+
+    // 1. පිටුව load වෙද්දී තොරතුරු පෙන්වීම
+    function loadProfileData() {
+        const user = JSON.parse(localStorage.getItem('levindra_user'));
+        const profilePic = localStorage.getItem('levindra_profile_pic');
+
+        if (user) {
+            document.getElementById('user-display-name').innerText = user.name || "Guest User";
+            document.getElementById('user-display-email').innerHTML = `<i class="fas fa-lock"></i> ${user.email || "guest@example.com"}`;
+            
+            document.getElementById('full-name-input').value = user.name || "";
+            document.getElementById('contact-number-input').value = user.contact || "";
+            document.getElementById('whatsapp-number-input').value = user.whatsapp || "";
+            document.getElementById('email-input').value = user.email || "";
+
+            // Address Details
+            document.getElementById('address1-input').value = user.address1 || "";
+            document.getElementById('address2-input').value = user.address2 || "";
+            document.getElementById('city-input').value = user.city || "";
+            document.getElementById('postal-input').value = user.postal || "";
+
+        } else {
+            // User ලොග් වී නොමැති නම්, ලොගින් පිටුවට යොමු කිරීම
+            Swal.fire({
+                icon: 'warning',
+                title: 'Please Login',
+                text: 'You need to be logged in to view your profile.',
+                confirmButtonColor: '#7b2c8a'
+            }).then(() => {
+                window.location.href = 'login.html';
+            });
+            return; // තවදුරටත් කේතය ක්‍රියාත්මක වීම නවත්වයි
+        }
+
+        if (profilePic) {
+            document.getElementById('profile-display').src = profilePic;
+        } else {
+            document.getElementById('profile-display').src = 'https://via.placeholder.com/150'; // Default avatar
+        }
+
+        // Sample Order History (සැබෑ ඇණවුම් නොමැති නිසා උදාහරණයක්)
+        renderOrders([
+            { id: 'LVN-001', date: '2024-07-20', status: 'Delivered', type: 'history' },
+            { id: 'LVN-002', date: '2024-07-22', status: 'Pending', type: 'history' },
+            { id: 'LVN-003', date: '2024-07-25', status: 'Submitted', type: 'history' }
+        ], 'order-history-list');
+
+        renderOrders([
+            { id: 'LVN-004', date: '2024-07-28', status: 'Delivered', type: 'received' }
+        ], 'received-orders-list');
+    }
+
+    // Orders HTML වලට දාන function එක
+    function renderOrders(orders, containerId) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = ''; // කලින් තිබූ ඒවා ඉවත් කරයි
+
+        if (orders.length === 0) {
+            container.innerHTML = `<p class="no-orders-msg">No orders found yet.</p>`;
+            return;
+        }
+
+        orders.forEach(order => {
+            const orderItem = document.createElement('div');
+            orderItem.className = 'order-item';
+            orderItem.innerHTML = `
+                <span class="order-id">#${order.id}</span>
+                <span>${order.date}</span>
+                <span class="order-status" style="background: ${order.status === 'Delivered' ? '#2ed573' : (order.status === 'Pending' ? '#ffc107' : '#70a1ff')}">${order.status}</span>
+            `;
+            container.appendChild(orderItem);
+        });
+    }
+
+
+    // 2. පින්තූරය Upload කිරීම
+    document.getElementById('image-upload').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const base64Image = reader.result;
+                localStorage.setItem('levindra_profile_pic', base64Image);
+                document.getElementById('profile-display').src = base64Image;
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Profile Picture Updated!',
+                    showConfirmButton: false,
+                    timer: 1500
+                }).then(() => {
+                    // Navbar එකේ පින්තූරයත් update වෙන්න පිටුව reload කරන්න පුළුවන්.
+                    // එහෙම නැත්නම් Navbar එකේ JS function එකක් call කරන්න.
+                    // updateNavbarProfile(); // Navbar JS එකට මේක එකතු කරලා ඇත්නම්
+                });
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // 3. Personal Details Save කිරීම
+    document.getElementById('save-personal-details').addEventListener('click', function() {
+        let user = JSON.parse(localStorage.getItem('levindra_user'));
+        if (user) {
+            user.name = document.getElementById('full-name-input').value;
+            user.contact = document.getElementById('contact-number-input').value;
+            user.whatsapp = document.getElementById('whatsapp-number-input').value;
+            // email එක readonly නිසා වෙනස් වෙන්නේ නැහැ
+
+            localStorage.setItem('levindra_user', JSON.stringify(user));
+            document.getElementById('user-display-name').innerText = user.name; // Header එක update කිරීමට
+            Swal.fire('Success', 'Personal details updated successfully!', 'success');
+        }
+    });
+
+    // 4. Address Details Save කිරීම
+    document.getElementById('save-address-details').addEventListener('click', function() {
+        let user = JSON.parse(localStorage.getItem('levindra_user'));
+        if (user) {
+            user.address1 = document.getElementById('address1-input').value;
+            user.address2 = document.getElementById('address2-input').value;
+            user.city = document.getElementById('city-input').value;
+            user.postal = document.getElementById('postal-input').value;
+
+            localStorage.setItem('levindra_user', JSON.stringify(user));
+            Swal.fire('Success', 'Shipping address updated successfully!', 'success');
+        }
+    });
+
+    // 5. Logout Function
+    function logoutUser() {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "You will be logged out from your account!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#ff4757',
+            cancelButtonColor: '#7b2c8a',
+            confirmButtonText: 'Yes, Logout!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                localStorage.removeItem('levindra_user');
+                localStorage.removeItem('levindra_profile_pic');
+                window.location.href = 'index.html'; // Home page එකට යොමු කිරීම
+            }
+        });
+    }
+
+    // පිටුව Load වන විට මේ function එක ක්‍රියාත්මක කරන්න
+    window.onload = loadProfileData;
+</script>
+
+</body>
+</html>

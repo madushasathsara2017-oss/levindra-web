@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - LEVINDRA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* About පිටුවටම විශේෂිත වූ Styles කිහිපයක් */
+        .about-section {
+            padding: 80px 10%;
+            background: #fff;
+            text-align: center;
+        }
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+            color: #444;
+        }
+        .about-header {
+            font-size: 36px;
+            color: #5a2e66;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+        .about-header::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: #8e44ad;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+        .feature-box {
+            padding: 30px;
+            border-radius: 15px;
+            background: #fdf7ff;
+            transition: 0.3s;
+            border: 1px solid #eee;
+        }
+        .feature-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        .feature-box i {
+            font-size: 40px;
+            color: #5a2e66;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer; font-weight: 800; font-size: 24px; letter-spacing: 2px; color: white;">LEVINDRA</div>
+        
+        <ul id="nav-links" style="list-style: none; display: flex; gap: 20px;">
+            <li><a href="index.html" style="color: white; text-decoration: none;">Home</a></li>
+            <li><a href="about.html" style="color: white; text-decoration: none; font-weight: bold; border-bottom: 2px solid white;">About Us</a></li>
+            <li><a href="contact.html" style="color: white; text-decoration: none;">Contact</a></li>
+            <li><a href="privacy.html" style="color: white; text-decoration: none;">Privacy Policy</a></li>
+        </ul>
+
+        <div class="nav-icons">
+            <i class="fas fa-shopping-cart" onclick="window.location.href='index.html#cart'" style="cursor: pointer; color: white;"></i>
+        </div>
+    </nav>
+
+    <section class="about-section">
+    <h1 class="about-header">About LEVINDRA</h1>
+    
+    <div class="about-content">
+        <h3 style="color: #8e44ad; margin-bottom: 15px;">ගුණාත්මක බව සහ විශ්වාසයේ අභිමානය!</h3>
+        <p><strong>LEVINDRA</strong> අපගේ අරමුණ වන්නේ සෑම දරුවෙකුටම සහ වෘත්තිකයෙකුටම අවශ්‍ය උසස් තත්ත්වයේ පාසල් බෑග්, සපත්තු සහ ලිපිද්‍රව්‍ය එකම වහලක් යටින් ලබා දීමයි. ශ්‍රී ලාංකීය පාරිභෝගිකයාට නවීන පන්නයේ නිෂ්පාදන ඉතාමත් සාධාරණ මිලකට ලබා දීම වෙනුවෙන් අප කැපවී සිටිමු.</p>
+        
+        <p>කල්පැවැත්මෙන් ඉහළ, සුවපහසු සහ ආකර්ෂණීය නිමාවකින් යුත් අපගේ නිෂ්පාදන පෙළ, ඔබගේ දෛනික අවශ්‍යතාවලට මනාව ගැළපෙනු ඇත. දිවයින පුරා විහිදුණු කඩිනම් බෙදාහැරීමේ සේවාව හරහා ඔබගේ ඇණවුම් විශ්වාසවන්තව නිවසටම ගෙන්වා ගැනීමට අදම අප හා එක්වන්න.</p>
+    </div>
+
+        <div class="features">
+            <div class="feature-box">
+                <i class="fas fa-truck"></i>
+                <h3>Fast Delivery</h3>
+                <p>ඔබගේ ඇණවුම් ඉතා ඉක්මනින් නිවසටම ගෙන්වා ගත හැක.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-check-circle"></i>
+                <h3>Quality Products</h3>
+                <p>අපි අලෙවි කරන්නේ උසස් තත්ත්වයේ නිෂ්පාදන පමණි.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-headset"></i>
+                <h3>24/7 Support</h3>
+                <p>ඕනෑම ප්‍රශ්නයකදී අපගේ සහාය ලබාගත හැක.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background: #2c1633; color: white; text-align: center; padding: 40px 0; margin-top: 50px;">
+        <p>&copy; 2024 LEVINDRA. All Rights Reserved.</p>
+        <div style="margin-top: 15px;">
+            <a href="privacy.html" style="color: #bbb; text-decoration: none; margin: 0 10px;">Privacy Policy</a>
+            <a href="contact.html" style="color: #bbb; text-decoration: none; margin: 0 10px;">Contact Us</a>
+        </div>
+    </footer>
+
+</body>
+</html>

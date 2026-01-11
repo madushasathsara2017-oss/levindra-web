@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - LEVINDRA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container" data-aos="zoom-in">
+        <div class="auth-box">
+            <div class="auth-header">
+                <div class="logo-icon">L</div>
+                <h2>Create Account</h2>
+                <p>අදම ලෙවින්ද්‍රා පවුලේ සාමාජිකයෙකු වන්න</p>
+            </div>
+            <form id="registerForm">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="auth-btn">Sign Up</button>
+            </form>
+            <p class="auth-footer">Already have an account? <a href="login.html">Login Here</a></p>
+        </div>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> <script>
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Form එකේ තොරතුරු ලබා ගැනීම
+        const name = this.querySelectorAll('input')[0].value;
+        const email = this.querySelectorAll('input')[1].value;
+        const password = this.querySelectorAll('input')[2].value;
+
+        // User Object එකක් සෑදීම
+        const user = { name, email, password };
+
+        // LocalStorage එකේ Save කිරීම
+        localStorage.setItem('levindra_user', JSON.stringify(user));
+
+        // ලස්සන Welcome Message එකක් පෙන්වීම
+        Swal.fire({
+            title: 'Welcome to LEVINDRA!',
+            text: `ආයුබෝවන් ${name}, ඔබ සාර්ථකව ලියාපදිංචි වුණා.`,
+            icon: 'success',
+            confirmButtonColor: '#7b2c8a',
+            confirmButtonText: 'Login Now'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = 'login.html'; // Login පිටුවට යොමු කිරීම
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

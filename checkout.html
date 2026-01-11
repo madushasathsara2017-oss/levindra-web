@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Levindra</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .checkout-container { max-width: 600px; margin: 50px auto; padding: 30px; background: white; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: bold; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; outline: none; }
+        .order-btn { width: 100%; padding: 15px; background: #7b2c8a; color: white; border: none; border-radius: 8px; font-size: 18px; cursor: pointer; transition: 0.3s; }
+        .order-btn:hover { background: #4b1a52; }
+    </style>
+</head>
+<body>
+    <div class="checkout-container">
+        <h2>Complete Your Order</h2>
+        <p>Please fill in your details to order via WhatsApp.</p>
+        <hr><br>
+        
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="custName" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+            <label>WhatsApp Number</label>
+            <input type="text" id="custPhone" placeholder="07X XXXXXXX">
+        </div>
+        <div class="form-group">
+            <label>Delivery Address</label>
+            <textarea id="custAddress" rows="3" placeholder="Enter your full address"></textarea>
+        </div>
+        <div class="form-group">
+            <label>What do you want to buy?</label>
+            <textarea id="orderItems" rows="2" placeholder="e.g. 2 Richard 80pg books, 1 Water bottle"></textarea>
+        </div>
+
+        <button class="order-btn" onclick="sendToWhatsApp()">Place Order via WhatsApp</button>
+    </div>
+
+    <script>
+        function sendToWhatsApp() {
+            let name = document.getElementById('custName').value;
+            let phone = document.getElementById('custPhone').value;
+            let address = document.getElementById('custAddress').value;
+            let items = document.getElementById('orderItems').value;
+            
+            if(name == "" || phone == "" || address == "") {
+                alert("Please fill all the details!");
+                return;
+            }
+
+            let whatsappNumber = "94703720132"; // *** ඔයාගේ අංකය මෙතනට දාන්න (94 ලෙස ආරම්භ කරන්න)
+
+            let message = `*NEW ORDER FROM LEVINDRA*%0A%0A` +
+                          `*Name:* ${name}%0A` +
+                          `*Phone:* ${phone}%0A` +
+                          `*Address:* ${address}%0A` +
+                          `*Items:* ${items}`;
+
+            window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
+        }
+    </script>
+</body>
+</html>

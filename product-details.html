@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Levindra</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer;">LEVINDRA</div>
+    </nav>
+
+    <main class="product-details-container">
+        <div class="product-flex">
+            <div class="product-image-side">
+                <div class="main-img-container">
+                    <img id="p-image" src="" alt="Product Image">
+                    <span class="discount-badge" id="p-discount-tag" style="display:none;"></span>
+                </div>
+            </div>
+
+            <div class="product-info-side">
+                <h1 id="p-name">Loading...</h1>
+                <p class="brand-text">Brand: <span id="p-brand" class="blue-link"></span></p>
+                
+                <hr>
+
+                <div class="price-section">
+                    <span class="old-price" id="p-old-price"></span>
+                    <span class="current-price" id="p-new-price"></span>
+                </div>
+
+                <p class="status-text">Status: <span id="p-status" class="green-text"></span></p>
+
+                <div class="short-description" id="p-desc"></div>
+
+                <ul class="key-features">
+                    <li id="pages-row">✅ <span id="p-pages"></span> – Durable & Smooth</li>
+                    <li>🔥 Best Price – On All Levindra Items</li>
+                    <li>🚚 Cash on Delivery + Fast Delivery</li>
+                </ul>
+
+                <div class="purchase-box">
+                    <div class="qty-input">
+                        <button onclick="changeQty(-1)">-</button>
+                        <input type="number" id="qty" value="1" min="1">
+                        <button onclick="changeQty(1)">+</button>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart()">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="service-highlights">
+        <div class="highlight-item">
+            <img src="https://img.icons8.com/color/48/delivery--v1.png" alt="Free Delivery">
+            <div>
+                <h4>Free Delivery</h4>
+                <p>For all orders over Rs. 10,000</p>
+            </div>
+        </div>
+        <div class="highlight-item">
+            <img src="https://img.icons8.com/color/48/shield.png" alt="Secure Payment">
+            <div>
+                <h4>Secure Payment</h4>
+                <p>100% secure payment methods</p>
+            </div>
+        </div>
+        <div class="highlight-item">
+            <img src="https://img.icons8.com/color/48/customer-support.png" alt="24/7 Support">
+            <div>
+                <h4>Quick Support</h4>
+                <p>Call for Help: +94 70 372 0132</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-bottom">
+        <div class="footer-links">
+            <a href="#">Terms and Conditions</a> | 
+            <a href="#">Refund Policy</a> | 
+            <a href="privacy.html">Privacy Policy</a>
+        </div>
+        <p><b>LEVINDRA</b> Copyright © 2026</p>
+        
+        <div class="payment-methods">
+            <span>We Using Safe Payment For</span>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard">
+            <span class="cod-badge">CASH ON DELIVERY</span>
+        </div>
+
+        <a href="https://wa.me/94703720132" class="whatsapp-float" target="_blank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+        </a>
+    </footer>
+
+    <script src="products.js"></script> 
+    <script src="product-details.js"></script>
+
+    <script>
+        // පොඩි function එකක් ප්‍රමාණය මාරු කරන්න
+        function changeQty(val) {
+            let qtyInput = document.getElementById('qty');
+            let currentVal = parseInt(qtyInput.value);
+            if(currentVal + val >= 1) {
+                qtyInput.value = currentVal + val;
+            }
+        }
+    </script>
+</body>
+</html>
